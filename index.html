@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Snippet Generator</title>
+<style>
+  body { font-family: Arial; margin: 20px; }
+  input { margin: 5px 0; width: 100%; padding: 8px; }
+  textarea { width: 100%; height: 150px; margin-top: 10px; }
+  button { padding: 10px 20px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h2>Video Snippet Generator</h2>
+
+<label>Video Title:</label>
+<input type="text" id="title" placeholder="Enter video title">
+
+<label>Video URL:</label>
+<input type="text" id="videoUrl" placeholder="Enter video URL">
+
+<label>Thumbnail URL:</label>
+<input type="text" id="thumbUrl" placeholder="Enter thumbnail URL">
+
+<label>Views:</label>
+<input type="text" id="views" placeholder="Enter views count">
+
+<button onclick="generateHTML()">Generate HTML</button>
+
+<h3>Copy this HTML into Blogger:</h3>
+<textarea id="output" readonly></textarea>
+
+<script>
+function generateHTML() {
+  const title = document.getElementById('title').value;
+  const videoUrl = document.getElementById('videoUrl').value;
+  const thumbUrl = document.getElementById('thumbUrl').value;
+  const views = document.getElementById('views').value;
+
+  const snippet = `<div class="video-item" onclick="openVideo('${videoUrl}')">
+  <img src="${thumbUrl}" alt="Video Thumbnail">
+  <div class="video-info">
+    <h4>${title}</h4>
+    <p>${views}</p>
+  </div>
+</div>`;
+
+  document.getElementById('output').value = snippet;
+}
+</script>
+</body>
+</html>
